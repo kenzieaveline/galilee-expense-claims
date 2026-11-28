@@ -25,6 +25,9 @@ Return ONLY a JSON object with these keys:
 If a field cannot be read, use null."""
 
 
+LAST_ERROR = None  # technical detail of the last AI problem, shown on request
+
+
 def file_hash(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -44,6 +47,9 @@ def extract(data: bytes, mime_type: str):
     """Returns (fields dict or None, source label, error message or None)."""
     h = file_hash(data)
     key = get_api_key()
+    global LAST_ERROR
+    LAST_ERROR = None
+    timeout_s = int(os.environ.get("AI_TIMEOUT_SECONDS", "25"))
     if key:
         try:
             from google import genai
@@ -51,13 +57,16 @@ def extract(data: bytes, mime_type: str):
             import concurrent.futures
             client = genai.Client(api_key=key)
             model = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
-            timeout_s = int(os.environ.get("AI_TIMEOUT_SECONDS", "25"))
-
             def _call():
                 return client.models.generate_content(
                     model=model,
                     contents=[types.Part.from_bytes(data=data, mime_type=mime_type), PROMPT],
-                    config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0),
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json",
+                        # Gemini 3.x: no temperature setting; low thinking = fast answers
+                        thinking_config=types.ThinkingConfig(
+                            thinking_level=os.environ.get("GEMINI_THINKING", "low")),
+                    ),
                 )
 
             # Hard time limit: if the AI is slow, fall back instead of spinning forever.
@@ -71,11 +80,15 @@ def extract(data: bytes, mime_type: str):
                 pool.shutdown(wait=False)
             fields = json.loads(resp.text)
             return fields, f"AI ({model})", None
-        except Exception as e:  # fall through to demo/manual
-            err = f"AI extraction failed ({type(e).__name__}): {e}"
+        except Exception as e:  # fall through to backup/manual
+            LAST_ERROR = f"{type(e).__name__}: {e}"
+            slow = isinstance(e, TimeoutError)
+            reason = (f"The AI reader took longer than {timeout_s} seconds" if slow
+                      else "The AI reader is unavailable right now")
             if h in DEMO_EXTRACTIONS:
-                return DEMO_EXTRACTIONS[h]["fields"], "Demo (pre-recorded sample)", err
-            return None, "Manual", err
+                return (DEMO_EXTRACTIONS[h]["fields"], "Backup (saved reading of this sample)",
+                        f"{reason}, so the details were filled in from the backup. Please check them before submitting.")
+            return None, "Manual", f"{reason}, so please type in the receipt details below."
     if h in DEMO_EXTRACTIONS:
         return DEMO_EXTRACTIONS[h]["fields"], "Demo (pre-recorded sample)", None
     return None, "Manual", "No AI key configured: please enter the receipt details below."

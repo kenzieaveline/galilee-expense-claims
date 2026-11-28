@@ -9,6 +9,7 @@ import streamlit as st
 
 import db
 from extractor import extract, file_hash, get_api_key
+import extractor as extractor_mod
 from policy import POLICY, check_claim, can_submit, to_sgd
 
 st.set_page_config(page_title="Expense Claims | Prototype", page_icon="🧾", layout="wide")
@@ -126,7 +127,8 @@ if page == "1. Submit a claim":
         if st.session_state.get("hash") != h:  # new file -> extract once
             with st.spinner("Reading receipt..."):
                 fields, source, err = extract(data, up.type or "image/png")
-            st.session_state.update(hash=h, fields=fields or {}, source=source, err=err, data=data, name=up.name)
+            st.session_state.update(hash=h, fields=fields or {}, source=source, err=err, data=data, name=up.name,
+                                    tech=extractor_mod.LAST_ERROR)
         fields, source = st.session_state["fields"], st.session_state["source"]
 
         col1, col2 = st.columns([1, 2])
@@ -138,7 +140,10 @@ if page == "1. Submit a claim":
         with col2:
             st.caption(f"Extraction: **{source}**")
             if st.session_state.get("err"):
-                st.warning(st.session_state["err"])
+                st.info(st.session_state["err"], icon="ℹ️")
+                if st.session_state.get("tech"):
+                    with st.expander("Technical details"):
+                        st.code(st.session_state["tech"], language=None)
             st.markdown("**Check the details below. Correct anything the AI got wrong.**")
             a, b = st.columns(2)
             merchant = a.text_input("Merchant", fields.get("merchant") or "", key=f"m{h}")
