@@ -1,0 +1,26 @@
+{
+  "_note": "Sample expense policy for the prototype. FX rates are illustrative; in production, pull MAS daily reference rates.",
+  "base_currency": "SGD",
+  "fx_to_sgd": {
+    "SGD": 1.0,
+    "USD": 1.29,
+    "MYR": 0.29,
+    "EUR": 1.50,
+    "KHR": 0.00032
+  },
+  "receipt_max_age_days": 30,
+  "second_approval_threshold_sgd": 1000,
+  "ai_confidence_threshold": 0.8,
+  "categories": {
+    "Meals (staff)":            {"limit_sgd": 60,   "account_code": "6100"},
+    "Client entertainment":     {"limit_sgd": 400,  "account_code": "6110"},
+    "Local transport":          {"limit_sgd": 60,   "account_code": "6200"},
+    "Travel - accommodation":   {"limit_sgd": 350,  "account_code": "6210"},
+    "Travel - airfare":         {"limit_sgd": 2000, "account_code": "6220"},
+    "Office supplies":          {"limit_sgd": 150,  "account_code": "6300"},
+    "Training & conferences":   {"limit_sgd": 1500, "account_code": "6400"},
+    "Other":                    {"limit_sgd": 200,  "account_code": "6900"}
+  },
+  "attendees_required_for": ["Client entertainment"],
+  "alcohol_allowed_for": ["Client entertainment"]
+}

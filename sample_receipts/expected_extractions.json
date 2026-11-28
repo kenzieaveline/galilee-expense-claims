@@ -1,0 +1,106 @@
+{
+  "235f108fa5add469b006348418caa94535b17e1afc9159b27b93980d8bd9a272": {
+    "file": "r01_staff_lunch.png",
+    "fields": {
+      "merchant": "Kopi & Co Bistro",
+      "receipt_date": "2026-11-25",
+      "amount": 42.8,
+      "currency": "SGD",
+      "category": "Meals (staff)",
+      "has_alcohol": false,
+      "line_items": "2x nasi lemak set, 2x iced kopi, laksa",
+      "confidence": 0.97
+    }
+  },
+  "47ee96a16555a298b57d277bfb15d6b4862977afd1e1524fc841c932f6fdc8b1": {
+    "file": "r02_taxi.png",
+    "fields": {
+      "merchant": "LionCity Taxi",
+      "receipt_date": "2026-11-18",
+      "amount": 28.5,
+      "currency": "SGD",
+      "category": "Local transport",
+      "has_alcohol": false,
+      "line_items": "Taxi trip incl. peak surcharge",
+      "confidence": 0.95
+    }
+  },
+  "0c8a34d9cfc1adab58b71ba48d852134ba5305f19880a224ea04a2faa1d37b8c": {
+    "file": "r03_client_dinner.png",
+    "fields": {
+      "merchant": "Marina Grill House",
+      "receipt_date": "2026-11-24",
+      "amount": 380.6,
+      "currency": "SGD",
+      "category": "Client entertainment",
+      "has_alcohol": true,
+      "line_items": "4x set dinner, bottle of red wine, service charge",
+      "confidence": 0.94
+    }
+  },
+  "a69a603a22b3a91b6f1eb4ad6cfd9ae77d3649534bb726544b22d4b26bb759d4": {
+    "file": "r04_old_stationery.png",
+    "fields": {
+      "merchant": "Orchard Paper Co.",
+      "receipt_date": "2026-09-18",
+      "amount": 64.9,
+      "currency": "SGD",
+      "category": "Office supplies",
+      "has_alcohol": false,
+      "line_items": "A4 paper, ink cartridges",
+      "confidence": 0.96
+    }
+  },
+  "e9218d21629da7e5424663d85ab55069e935d2434d03bcdb416d247d6f40e49f": {
+    "file": "r05_hotel_phnom_penh.png",
+    "fields": {
+      "merchant": "Riverside Hotel Phnom Penh",
+      "receipt_date": "2026-11-24",
+      "amount": 310.0,
+      "currency": "USD",
+      "category": "Travel - accommodation",
+      "has_alcohol": false,
+      "line_items": "1 night deluxe room incl. tax",
+      "confidence": 0.93
+    }
+  },
+  "b179b1e87ddfd7d0f91fca265f2d5248bd6b1029583cc7bd0dd4f7d21681ac1a": {
+    "file": "r06_conference.png",
+    "fields": {
+      "merchant": "Asia Wealth Forum 2026",
+      "receipt_date": "2026-11-20",
+      "amount": 950.0,
+      "currency": "USD",
+      "category": "Training & conferences",
+      "has_alcohol": false,
+      "line_items": "Full delegate pass",
+      "confidence": 0.98
+    }
+  },
+  "4e7041d4226c774e833bc62458fac4d072f1ab0e93ec4285b4ae1ce27a5be1b7": {
+    "file": "r08_weekend_bar.png",
+    "fields": {
+      "merchant": "Harbour Bar & Kitchen",
+      "receipt_date": "2026-11-21",
+      "amount": 95.0,
+      "currency": "SGD",
+      "category": "Meals (staff)",
+      "has_alcohol": true,
+      "line_items": "4x craft beer, fries",
+      "confidence": 0.95
+    }
+  },
+  "16f1ae516299a34fd36703ba80f544da14cbbf4f3272699dd9a5045f1f9ad5f5": {
+    "file": "r09_kl_ride.png",
+    "fields": {
+      "merchant": "KL Ride",
+      "receipt_date": "2026-11-25",
+      "amount": 45.0,
+      "currency": "MYR",
+      "category": "Local transport",
+      "has_alcohol": false,
+      "line_items": "Ride KLCC to Bangsar South",
+      "confidence": 0.92
+    }
+  }
+}
