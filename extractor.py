@@ -49,7 +49,7 @@ def extract(data: bytes, mime_type: str):
             from google import genai
             from google.genai import types
             client = genai.Client(api_key=key)
-            model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+            model = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
             resp = client.models.generate_content(
                 model=model,
                 contents=[types.Part.from_bytes(data=data, mime_type=mime_type), PROMPT],
