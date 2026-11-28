@@ -48,13 +48,27 @@ def extract(data: bytes, mime_type: str):
         try:
             from google import genai
             from google.genai import types
+            import concurrent.futures
             client = genai.Client(api_key=key)
             model = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
-            resp = client.models.generate_content(
-                model=model,
-                contents=[types.Part.from_bytes(data=data, mime_type=mime_type), PROMPT],
-                config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0),
-            )
+            timeout_s = int(os.environ.get("AI_TIMEOUT_SECONDS", "25"))
+
+            def _call():
+                return client.models.generate_content(
+                    model=model,
+                    contents=[types.Part.from_bytes(data=data, mime_type=mime_type), PROMPT],
+                    config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0),
+                )
+
+            # Hard time limit: if the AI is slow, fall back instead of spinning forever.
+            pool = concurrent.futures.ThreadPoolExecutor(max_workers=1)
+            future = pool.submit(_call)
+            try:
+                resp = future.result(timeout=timeout_s)
+            except concurrent.futures.TimeoutError:
+                raise TimeoutError(f"no reply from {model} within {timeout_s} seconds")
+            finally:
+                pool.shutdown(wait=False)
             fields = json.loads(resp.text)
             return fields, f"AI ({model})", None
         except Exception as e:  # fall through to demo/manual
